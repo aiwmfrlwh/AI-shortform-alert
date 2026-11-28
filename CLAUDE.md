@@ -23,6 +23,13 @@
 - 주제가 바뀌면 줄을 나눠 따로 씁니다.
 - 파일 이름, 폴더 이름, 명령어는 백틱으로 감쌉니다.
 
+### 커밋 작업자
+
+- 커밋 작업자는 이 컴퓨터에 로그인된 GitHub 계정으로 합니다.
+- `git config user.name`과 `git config user.email`에 설정된 값을 그대로 씁니다.
+- `Co-Authored-By: Claude` 같은 AI 공동 작업자 줄은 넣지 않습니다.
+- PR 설명에도 Claude Code로 만들었다는 문구를 넣지 않습니다.
+
 ### 커밋 방법
 
 - `#`으로 시작하는 줄이 지워지지 않도록 `git commit --cleanup=whitespace -F <파일>`로 커밋합니다.
