@@ -393,8 +393,9 @@ const DEF = {onboarded:false, interests:['의료·보건','주거·부동산','�
 let S = {...DEF};
 try { S = {...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
-/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다. */
-{
+/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다.
+   배포 때 자동으로 실린 쇼츠(data/shorts.json)를 읽은 뒤에도 한 번 더 부른다. */
+function moveIds(){
   const toId = {};
   BILLS.forEach(b => { if (b.bill_no) toId[b.bill_no] = b.id; });
   let moved = false;
@@ -411,6 +412,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
   }
   if (moved) save();
 }
+moveIds();
 const following = id => S.follow.includes(id);
 const unread = () => allNotis().filter(n => !S.read.includes(n.id) && !S.cleared.includes(n.id) && following(n.bill)).length;
 const badgeNum = () => { const n = unread(); return n > 9 ? '9+' : n; };
@@ -509,7 +511,17 @@ function syncStatus(b, det){
 }
 async function loadData(){
   const get = async f => { try { const r = await fetch(f, {cache:'no-cache'}); return r.ok ? await r.json() : []; } catch(e) { return []; } };
-  const [nb, det, pop, mem] = await Promise.all([get('data/new_bills.json'), get('data/bills.json'), get('data/popular.json'), get('data/members.json')]);
+  const [nb, det, pop, mem, sh] = await Promise.all([get('data/new_bills.json'), get('data/bills.json'), get('data/popular.json'), get('data/members.json'), get('data/shorts.json')]);
+  /* 새로 만든 쇼츠: 배포 때 export_web.py가 쇼츠 자료로 만든 목록. 이미 홈 대표 법안에 있는 의안은 건너뛴다. */
+  const added = [];
+  (Array.isArray(sh) ? sh : []).forEach(x => {
+    if (!x || !x.id || !x.video || BILLS.some(b => b.id === x.id || (x.bill_no && b.bill_no === x.bill_no))) return;
+    const cats = catsOf(x.title + ' ' + x.short);
+    BILLS.push({hold:false, poster:'', proposer:'', proposeDate:'', ...x, cats: cats.length ? cats : ['기타'], when: mmdd(x.date)});
+    NOTIS.unshift({id:'auto-' + x.id, bill:x.id, date:mmdd(x.date), text:`${x.short} — 1분 쇼츠로 정리했어요.`});
+    added.push(x.id);
+  });
+  if (added.length) moveIds();
   const byId = {};
   (Array.isArray(det) ? det : []).forEach(d => byId[d.bill_id] = d);
   const seen = new Set(), list = [];
@@ -525,7 +537,8 @@ async function loadData(){
   BILLS.forEach(b => { if (b.bill_no && (byId[b.bill_no] || nbById[b.bill_no])) { b.asm = asmInfo(nbById[b.bill_no], byId[b.bill_no]); syncStatus(b, byId[b.bill_no]); } });
   DATA = {loaded:true, list, pop:popMap, members:(mem && mem.members) || {}};
   const h = location.hash.slice(1);
-  if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)) rerender();
+  if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)
+      || (added.length && (h === 'shorts' || added.some(id => h === 'bill-' + id)))) rerender();
 }
 const bill = id => BILLS.find(b => b.id === id || b.bill_no === id) || DATA.list.find(b => b.id === id);
 const requested = id => S.requests.some(r => r.id === id);

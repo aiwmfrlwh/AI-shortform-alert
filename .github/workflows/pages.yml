@@ -3,7 +3,9 @@ name: Deploy web app to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["bill-alert-app/web/**", "api-server/output/**", ".github/workflows/pages.yml"]
+    # 쇼츠 영상(bill-alert-app/shorts)이나 쇼츠 자료(shorts-template/data)가 바뀌어도 다시 배포해 웹앱에 바로 싣는다.
+    paths: ["bill-alert-app/web/**", "api-server/output/**", ".github/workflows/pages.yml",
+            "bill-alert-app/shorts/**", "bill-alert-app/shorts-template/data/**", "bill-alert-app/shorts-template/export_web.py"]
   # 법안 자동 업데이트(Update bills)가 끝나면 새 데이터로 다시 배포한다.
   # (봇이 올린 커밋은 push 이벤트를 일으키지 않아서 따로 연결해야 한다)
   workflow_run:
@@ -35,6 +37,10 @@ jobs:
           mkdir -p bill-alert-app/web/data
           cp api-server/output/new_bills.json api-server/output/bills.json bill-alert-app/web/data/
           if [ -f api-server/output/members.json ]; then cp api-server/output/members.json bill-alert-app/web/data/; fi
+      - name: 새로 만든 쇼츠를 웹앱에 싣기
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 bill-alert-app/shorts-template/export_web.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
