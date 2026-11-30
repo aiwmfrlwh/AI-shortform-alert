@@ -1,6 +1,7 @@
 # 하루 한 번(한국 시간 아침 6시) 국회 API를 확인해서, 새 법안이 발의됐거나 추적 중인 법안(api-server/bills.txt)의
 # 상태가 바뀌었을 때만 api-server/output 을 고쳐 저장소에 올린다. 바뀐 게 없으면 아무것도 올리지 않는다.
 # 한 번 확인에 쓰는 API 호출: 새 법안 확인 1회 + 진행 중인 법안당 1~2회 (끝난 법안은 0회)
+# 추적 중인 법안마다 쇼츠용 [자료] 초안(bill-alert-app/shorts-template/data/<ID>.sources.md)도 만들거나 갱신한다.
 # Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있다.
 name: Update bills
 
@@ -39,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add api-server/output
+          git add api-server/output bill-alert-app/shorts-template/data  # 법안 데이터, 쇼츠용 [자료] 파일
           if git diff --cached --quiet; then
             echo "변경 없음 - 커밋하지 않음"
             exit 0

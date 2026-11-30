@@ -11,6 +11,12 @@
     changes.json                        : 진행 상황이 바뀐 기록 (알림용)
     new_bills.json                      : 새로 발의된 법안 목록 (bills.txt 로 실행할 때만)
 
+쇼츠 자료 (GitHub Actions 에서 실행할 때만):
+    ../bill-alert-app/shorts-template/data/<파일용 ID>.sources.md
+        추적 중인 법안마다 국회 API 값(기본정보, 제안이유, 진행 단계)을 채운 [자료] 초안.
+        파일용 ID는 bills.txt 에서 의안번호 뒤에 적는다 (예: 2218220 privacy-law). 없으면 bill-<의안번호>.
+        자동 생성 표시 사이만 매번 다시 쓰고, 그 밖에 사람이 채운 기사 자료와 찬반 주장은 그대로 둔다.
+
 인증키 횟수 절약: 끝난 법안은 조회하지 않고, 제안이유는 한 번만 받고, 소위 정보는 위원회 심사 중일 때만 받는다.
 바뀐 게 없으면 파일을 고치지 않는다.
     raw/raw_<의안번호>.json             : API가 보내준 원본 응답 (확인용)
@@ -21,6 +27,7 @@
 import csv
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -32,6 +39,7 @@ KST = timezone(timedelta(hours=9))
 BASE = Path(__file__).parent
 OUT = BASE / "output"
 RAW = OUT / "raw"  # API 원본 응답 (확인용)은 따로 모아 둔다
+SOURCES_DIR = BASE.parent / "bill-alert-app" / "shorts-template" / "data"  # 쇼츠용 [자료] 파일
 API_URL = "https://open.assembly.go.kr/portal/openapi/nzmimeepazxkubdpn"  # 국회의원 발의법률안
 SUMMARY_URL = "https://open.assembly.go.kr/portal/openapi/BPMBILLSUMMARY"  # 법률안 제안이유 및 주요내용
 SUBCMT_URL = "https://open.assembly.go.kr/portal/openapi/TVBPMCONFINFO"  # 소위 심사정보(법률안)
@@ -259,17 +267,150 @@ def today():
     return datetime.now(KST).date().isoformat()  # 서버(GitHub)가 외국 시간이어도 한국 날짜로 기록
 
 
-def read_bill_list():
-    """bills.txt 에서 의안번호를 읽는다. # 뒤는 메모로 무시."""
+def read_bill_entries():
+    """bills.txt 에서 (의안번호, 파일용 ID)를 읽는다. 파일용 ID는 없어도 된다. # 뒤는 메모로 무시."""
     path = BASE / "bills.txt"
     if not path.exists():
         return []
-    nos = []
+    entries = []
     for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line:
-            nos.append(line)
-    return nos
+        parts = line.split("#", 1)[0].split()
+        if parts:
+            entries.append((parts[0], parts[1] if len(parts) > 1 else ""))
+    return entries
+
+
+def read_bill_list():
+    return [no for no, _ in read_bill_entries()]
+
+
+SOURCE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")  # 쇼츠 schema.json 의 id 규칙과 같음
+AUTO_START = "<!-- 국회 API 자동 생성 시작: 이 표시 사이는 GitHub Actions가 다시 씁니다. 직접 고치지 마세요. -->"
+AUTO_END = "<!-- 국회 API 자동 생성 끝 -->"
+# api-server stage_no(1~9, 0은 종료)를 쇼츠 6단계(0 발의 ~ 5 정부 이송과 공포)로 바꾼다
+SHORTS_STAGE = {1: 0, 2: 1, 3: 2, 4: 2, 5: 2, 6: 3, 7: 4, 8: 5, 9: 5}
+SHORTS_STAGE_NAMES = ["발의", "소관위 회부", "소관위 심사", "법사위 심사", "본회의", "정부 이송과 공포"]
+
+
+def mmdd(d):
+    return d.replace("-", ".") if d else ""  # 해가 바뀐 법안도 헷갈리지 않게 연도까지 쓴다
+
+
+def source_block(rec):
+    """[자료] 파일에서 국회 API 값으로 채우는 부분 (A. 기본정보, 원문, D. 진행 단계)."""
+    lines = lambda t: [x.strip() for x in (t or "").splitlines() if x.strip()]
+    co = ", ".join(rec.get("co_proposers") or []) or "없음"
+    out = [
+        f"> 국회 API(nzmimeepazxkubdpn, BPMBILLSUMMARY, TVBPMCONFINFO)로 {rec['last_checked']}에 확인한 값입니다.",
+        "",
+        "## A. 법안 기본정보",
+        "",
+        "| 항목 | 값 | 출처 |",
+        "| --- | --- | --- |",
+        f"| 자료 기준일 | {rec['last_checked']} | API 확인일 |",
+        f"| 공식 법안명 | {rec['bill_name']} | API |",
+        f"| 의안번호 | {rec['bill_id']} | API |",
+        f"| 발의자 | {rec['proposer']} | API |",
+        f"| 공동발의 | {co} | API |",
+        f"| 발의일 | {rec['propose_date']} | API |",
+        f"| 소관 위원회 | {rec['committee'] or '미정'} | API |",
+        "| 대수 | 제22대 국회 | API |",
+        f"| 원문 | {rec['original_url']} | API |",
+        "",
+        "### 제안이유 (API 원문)",
+        *lines(rec["proposal_reason"]),
+        "",
+        "### 주요내용 (API 원문)",
+        *[x if x.startswith("-") or x.startswith("(") else "- " + x for x in lines(rec["main_content"])],
+    ]
+    if rec.get("note"):
+        out += ["", "### 참고사항 (API 원문)", *lines(rec["note"])]
+
+    stage = SHORTS_STAGE.get(rec["stage_no"])
+    stage_text = f"{stage} ({SHORTS_STAGE_NAMES[stage]})" if stage is not None else "진행 종료"
+    steps = [""] * 6
+    steps[0] = f"{mmdd(rec['propose_date'])} {rec['proposer']} 발의"
+    if rec["committee_referred_date"]:
+        steps[1] = f"{mmdd(rec['committee_referred_date'])} {rec['committee']} 회부"
+    review = []
+    if rec["committee_present_date"]:
+        review.append(f"{mmdd(rec['committee_present_date'])} 위원회 상정")
+    if rec["subcommittee_referred_date"]:
+        review.append(f"{mmdd(rec['subcommittee_referred_date'])} 법안소위 회부")
+    if rec["subcommittee_present_date"]:
+        review.append(f"{mmdd(rec['subcommittee_present_date'])} 법안소위 상정")
+    if rec["subcommittee_proc_date"]:
+        review.append(f"{mmdd(rec['subcommittee_proc_date'])} 법안소위 {rec['subcommittee_result'] or '처리'}")
+    steps[2] = ", ".join(review)
+    if stage is not None and stage >= 3:  # 법사위 이후는 API 상태 한 줄로 적는다
+        steps[stage] = f"{mmdd(rec['status_date'])} {rec['status']}"
+    out += [
+        "",
+        "## D. 국회 진행 단계",
+        "",
+        "| 항목 | 값 | 근거 |",
+        "| --- | --- | --- |",
+        f"| 현재 단계 | {stage_text} | API `stage_no` {rec['stage_no']}를 쇼츠 기준으로 바꾼 값 |",
+        f"| 현재 상태 한 줄 | {rec['status']} ({rec['status_date']}) | API |",
+        "",
+        "| 단계 | 내용 |",
+        "| --- | --- |",
+        *[f"| {i} {name} | {steps[i]} |" for i, name in enumerate(SHORTS_STAGE_NAMES)],
+    ]
+    return "\n".join(out)
+
+
+def new_source_file(rec, block):
+    """처음 만드는 [자료] 파일: 자동 생성 부분 뒤에 사람이 채울 칸을 둔다."""
+    return "\n".join([
+        f"# [자료] {rec['bill_name']} (의안번호 {rec['bill_id']})",
+        "",
+        block,
+        "",
+        "## B. 기사 자료",
+        "",
+        "- 기사를 모은 뒤 채웁니다. 매체, 제목, 날짜, URL과 핵심 사실, 발언 주체를 적습니다.",
+        "",
+        "## C. 찬성과 반대 주장",
+        "",
+        "- 찬성 주체:",
+        "- 찬성 요지:",
+        "- 반대 주체:",
+        "- 반대 요지:",
+        "",
+        "## 메모",
+        "",
+        "- 없음",
+        "",
+    ])
+
+
+def write_sources(records):
+    """GitHub Actions 에서 실행할 때만, 추적 중인 법안마다 쇼츠용 [자료] 파일을 만들거나 자동 생성 부분을 갱신한다."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        print("[자료] GitHub Actions 실행이 아니라 sources.md 생성 생략")
+        return
+    ids = dict(read_bill_entries())
+    SOURCES_DIR.mkdir(parents=True, exist_ok=True)
+    for rec in records:
+        no = rec["bill_id"]
+        sid = ids.get(no) or ""
+        if sid and not SOURCE_ID.match(sid):
+            print(f"[자료] {no}: 파일용 ID '{sid}'는 영문 소문자, 숫자, 하이픈만 쓸 수 있어 bill-{no} 로 만듭니다")
+            sid = ""
+        path = SOURCES_DIR / f"{sid or 'bill-' + no}.sources.md"
+        wrapped = f"{AUTO_START}\n{source_block(rec)}\n{AUTO_END}"
+        if path.exists():
+            old = path.read_text(encoding="utf-8")
+            if AUTO_START not in old or AUTO_END not in old:
+                print(f"[자료] {path.name}: 자동 생성 표시가 없는 파일이라 건드리지 않음")
+                continue
+            new = re.sub(re.escape(AUTO_START) + ".*?" + re.escape(AUTO_END), lambda _: wrapped, old, flags=re.S)
+        else:
+            old, new = None, new_source_file(rec, wrapped)
+        if new != old:
+            path.write_text(new, encoding="utf-8")
+            print(f"[자료] {path.name} {'갱신' if old else '생성'}")
 
 
 def record_changes(old_records, new_records):
@@ -473,6 +614,8 @@ def main():
         print(f"저장 완료: {OUT}")
     else:
         print("추적 중인 법안에 변경 없음 - 파일을 고치지 않았습니다")
+    if not sys.argv[1:] and records:  # 자동 업데이트(목록 실행)일 때만 쇼츠 [자료] 파일 갱신
+        write_sources(records)
     print(f"이번 실행의 API 호출: {CALLS['n']}회")
 
 
