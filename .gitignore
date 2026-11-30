@@ -1,3 +1,6 @@
 # 배포 때 export_web.py가 만드는 파일 (커밋하지 않음)
 bill-alert-app/web/data/shorts.json
 bill-alert-app/web/media/auto/
+
+# 파워포인트가 열려 있을 때 생기는 임시 파일
+~$*
