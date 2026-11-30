@@ -851,7 +851,7 @@ function viewShorts(){
     const liked = S.liked.includes(b.id), saved = S.saved.includes(b.id);
     const media = b.video
       ? `<video src="${b.video}" poster="${b.poster}" playsinline muted loop preload="metadata" aria-label="${esc(b.short)} 쇼츠"></video>
-         <button class="tap" data-act="playpause" aria-label="재생 또는 일시정지"></button>
+         <button class="tap" data-act="playpause" aria-label="왼쪽은 이전 장면, 오른쪽은 다음 장면, 가운데는 재생 또는 일시정지"></button>
          <button class="mute" data-act="mute">소리 켜기</button>`
       : `<div class="soonbox">${ic('shorts',44)}<strong>${esc(b.short)}</strong><span>쇼츠를 만들고 있어요. 다음 단계로 넘어가면 자동으로 올라와요.</span></div>`;
     return `<section class="reel" id="reel-${b.id}" aria-label="${esc(b.short)}">${media}
@@ -1051,6 +1051,37 @@ function setupFeed(){
   document.querySelectorAll('.reel').forEach(r => io.observe(r));
 }
 
+/* ---- shorts 장면 이동 ----
+   장면 길이와 위쪽 진행 바 위치는 shorts-template/render.py의 SCENE_DUR, draw_chrome과 같아야 한다.
+   찬반 근거가 없는 법안은 pro, con 장면이 빠져 4장면(약 28초)이 된다. */
+const SCENES6 = [4.6, 7.2, 8.0, 7.6, 10.0, 6.4], SCENES4 = [4.6, 7.2, 10.0, 6.4];
+function sceneStarts(v){
+  const durs = v.duration && v.duration < 36 ? SCENES4 : SCENES6;
+  let t = 0; return durs.map(d => (t += d) - d);
+}
+function seekScene(v, i){
+  const st = sceneStarts(v);
+  if (i >= st.length) { const nx = v.closest('.reel').nextElementSibling; if (nx) nx.scrollIntoView({behavior:'smooth'}); return; }
+  v.currentTime = st[Math.max(0, i)] + 0.05;
+  v.play().catch(() => {});
+}
+function reelTap(v, e){
+  const r = v.getBoundingClientRect(), vw = v.videoWidth || 1080, vh = v.videoHeight || 1920;
+  const s = Math.min(r.width / vw, r.height / vh);
+  const x = (e.clientX - r.left - (r.width - vw * s) / 2) / s, y = (e.clientY - r.top - (r.height - vh * s) / 2) / s;
+  const st = sceneStarts(v), n = st.length;
+  /* 위쪽 진행 바(영상 기준 y 70) 근처를 누르면 그 장면으로 */
+  if (y >= 20 && y <= 140 && x >= 40 && x <= vw - 40) {
+    const seg = (vw - 120 + 12) / n;
+    return seekScene(v, Math.min(n - 1, Math.max(0, Math.floor((x - 60) / seg))));
+  }
+  const cur = st.filter(t => t <= v.currentTime + 0.1).length - 1;
+  const fx = (e.clientX - r.left) / r.width;
+  if (fx < 0.3) return seekScene(v, cur - 1);
+  if (fx > 0.7) return seekScene(v, cur + 1);
+  v.paused ? v.play().catch(() => {}) : v.pause();
+}
+
 /* ---- events ---- */
 view.addEventListener('input', e => {
   if (e.target.id === 'sq') { searchQuery = e.target.value; const box = document.getElementById('sres'); if (box) box.innerHTML = searchResults(); return; }
@@ -1111,7 +1142,7 @@ view.addEventListener('click', e => {
     else { el.querySelector('svg').setAttribute('fill', on ? 'none' : '#fff'); el.lastChild.textContent = on ? '저장' : '저장됨'; toast(on ? '저장을 취소했어요' : '보관함에 저장했어요'); }
     el.setAttribute('aria-pressed', !on); return;
   }
-  else if (d.act === 'playpause') { const v = el.parentNode.querySelector('video'); v.paused ? v.play().catch(() => {}) : v.pause(); return; }
+  else if (d.act === 'playpause') { reelTap(el.parentNode.querySelector('video'), e); return; }
   else if (d.act === 'mute') { const v = el.parentNode.querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); el.textContent = v.muted ? '소리 켜기' : '소리 끄기'; return; }
   else if (d.act === 'share') {
     const url = location.href;
