@@ -300,13 +300,24 @@ const BILLS = [
    pro:['20개 상한은 2012년 도입 당시 근거가 불분명하다 (복지부, 국무조정실)','지금 편의점 상비약은 11개 품목, 상한 20개 중 9개가 비어 있다','약국도 판매점도 없는 읍면동 556곳 (전국 3,636곳 중, 한지아 의원안 근거)'],
    con:['품목 수를 수시로 조정할 필요성이 높지 않다 (국회 전문위원 검토보고서)','청소년 과량 복용 우려, 복지부도 의약품별 차등 관리 필요 의견','대안: 공공심야약국 확충, 포장 단위 축소 (약사회 등)'],
    video:'media/otc.mp4', poster:'media/otc.jpg',
-   sources:[['데일리팜','https://dailypharm.com/user/news/345045'],['데일리팜','https://dailypharm.com/user/news/344644'],['약사공론','https://www.kpanews.co.kr/news/articleView.html?idxno=549683'],['약사공론','https://www.kpanews.co.kr/news/articleView.html?idxno=549909'],['쿠키뉴스','https://www.kukinews.com/article/view/kuk202611250105']]}
+   sources:[['데일리팜','https://dailypharm.com/user/news/345045'],['데일리팜','https://dailypharm.com/user/news/344644'],['약사공론','https://www.kpanews.co.kr/news/articleView.html?idxno=549683'],['약사공론','https://www.kpanews.co.kr/news/articleView.html?idxno=549909'],['쿠키뉴스','https://www.kukinews.com/article/view/kuk202611250105']]},
+  {id:'missing', bill_no:'2210000', cats:['안전·재난','육아·가족','복지'], cat:'아동 안전', short:'실종아동법 개정안',
+   title:'실종아동법 개정안 (실종 대응 통합조정위원회)', cur:2, hold:false, tag:'심사 중', status:'복지위 법안소위 심사 중', when:'08.18', date:'2025-08-18',
+   subs:['2025.04.21 최보윤 의원 등 10인 발의','보건복지위원회 (2025.04.22 회부)','2025.08.18 위원회 상정, 법안소위 회부','','',''],
+   summary:['복지부와 경찰청으로 나뉜 실종 대응을 국무총리 소속 통합조정위원회가 조정하게 하는 법안이에요.','복지부가 3년마다 실태조사를 하고, 시도와 시군구에 실종 업무 전담 공무원을 둬요.','지적장애인, 치매환자 등의 동의를 받아 위치정보 수집장치를 보급하는 사업도 담겼어요.'],
+   proLabel:'잘 쓰이면 (조문 분석)', conLabel:'잘못 쓰이면 (조문 분석)',
+   pro:['총리 소속 위원회가 상시 조정해, 사건 때만 정책을 손보던 방식이 바뀔 수 있어요 (주요내용 가, 다)','3년마다 실태조사, 지자체 전담 공무원으로 대응이 꾸준해질 수 있어요 (주요내용 라, 마)'],
+   con:['위치정보 수집장치 보급 때 동의가 형식적이면 사생활 침해 우려 (주요내용 바)','예산과 인력이 따르지 않으면 위원회와 전담 인력이 이름만 남을 수 있어요 (주요내용 다, 마)'],
+   sideNote:'이 법안을 다룬 기사가 아직 없어, 법안 조문으로 예상한 효과와 우려를 정리했어요.',
+   video:'media/missing-child.mp4', poster:'media/missing-child.jpg',
+   sources:[['국회 의안정보시스템','https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2Q5O0P4N1O6N1U1V2U1U0S3T8R9N6&ageFrom=22&ageTo=22']]}
 ];
 const NOTIS = [
   {id:'n4', bill:'tsg', date:'11.18', text:'건보공단 특사경법 — 법사위 전체회의에서 또 처리되지 않았어요.'},
   {id:'n3', bill:'tsg', date:'11.16', text:'건보공단 특사경법 — 법사위 전체회의 의결이 보류됐어요. 1분 쇼츠로 정리했어요.'},
   {id:'n7', bill:'otc', date:'11.25', text:'편의점 상비약법 — 복지위 법안소위를 수정 통과했어요. 1분 쇼츠로 정리했어요.'},
   {id:'n5', bill:'eldercare', date:'11.26', text:'고령자돌봄주택 특별법 — 상임위 심사가 멈춰 있어요. 1분 쇼츠로 정리했어요.'},
+  {id:'n8', bill:'missing', date:'11.30', text:'실종아동법 개정안 — 복지위 법안소위에서 심사 중이에요. 1분 쇼츠로 정리했어요.'},
   {id:'n6', bill:'pm', date:'11.11', text:'PM법 — 국토위 교통소위에서 다시 심사했어요. 1분 쇼츠로 정리했어요.'},
   {id:'n2', bill:'tsg', date:'11.11', text:'건보공단 특사경법 — 법사위 법안심사소위를 통과했어요.'}
 ];
@@ -382,6 +393,24 @@ const DEF = {onboarded:false, interests:['의료·보건','주거·부동산','�
 let S = {...DEF};
 try { S = {...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다. */
+{
+  const toId = {};
+  BILLS.forEach(b => { if (b.bill_no) toId[b.bill_no] = b.id; });
+  let moved = false;
+  ['follow','saved','liked'].forEach(k => {
+    if (!Array.isArray(S[k])) return;
+    const out = [];
+    S[k].forEach(id => { const n = toId[id] || id; if (n !== id) moved = true; if (!out.includes(n)) out.push(n); });
+    S[k] = out;
+  });
+  if (Array.isArray(S.requests)) {
+    const out = [];
+    S.requests.forEach(r => { const n = toId[r.id] || r.id; if (n !== r.id) moved = true; if (!out.some(x => x.id === n)) out.push({...r, id:n}); });
+    S.requests = out;
+  }
+  if (moved) save();
+}
 const following = id => S.follow.includes(id);
 const unread = () => allNotis().filter(n => !S.read.includes(n.id) && !S.cleared.includes(n.id) && following(n.bill)).length;
 const badgeNum = () => { const n = unread(); return n > 9 ? '9+' : n; };
@@ -498,7 +527,7 @@ async function loadData(){
   const h = location.hash.slice(1);
   if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)) rerender();
 }
-const bill = id => BILLS.find(b => b.id === id) || DATA.list.find(b => b.id === id);
+const bill = id => BILLS.find(b => b.id === id || b.bill_no === id) || DATA.list.find(b => b.id === id);
 const requested = id => S.requests.some(r => r.id === id);
 /* 쇼츠 신청 알림 메일: 제작이 아직 자동화되지 않아, 신청이 오면 담당자에게 메일로 알리고 Claude Code에 붙여 넣을 프롬프트를 함께 보낸다.
    정적 사이트라 FormSubmit(formsubmit.co)을 거쳐 보낸다. 첫 메일은 FormSubmit 확인 메일의 링크를 한 번 눌러야 활성화된다. */
@@ -713,7 +742,7 @@ function viewHome(){
         ? `<button class="thumb" data-go="shorts" data-reel="${b.id}" style="background-image:url(${b.poster})"><span>${esc(b.short)}, 1분 정리</span></button>`
         : `<button class="thumb soon" data-go="shorts"><span>${esc(b.short)}<br>쇼츠 준비 중</span></button>`).join('')}</div>
     </section>
-    <p class="mut sm" style="margin:0">쇼츠가 있는 법안 정보는 2026년 11월 보도를 바탕으로 정리했고, 나머지 법안은 국회 공식 데이터예요.</p>
+    <p class="mut sm" style="margin:0">쇼츠가 있는 법안 정보는 2026년 11월 보도를 바탕으로 정리했고, 나머지 법안은 국회 공식 데이터예요. 실종아동법 개정안은 기사가 없어 법안 조문으로 정리했어요.</p>
   </div>`;
 }
 
@@ -792,8 +821,8 @@ function viewBill(id){
     ${!b.video ? (requested(b.id)
       ? `<div class="reqbox making-box">${ic('shorts',22)}<span style="flex:1"><b>쇼츠 만드는 중</b><span class="sm" style="display:block">다 만들어지면 알림으로 알려드릴게요.</span></span></div>`
       : `<button class="reqbox" data-act="request" data-id="${b.id}">${ic('shorts',22)}<span style="flex:1;text-align:left"><b>이 법안 1분 쇼츠 신청하기</b><span class="sm mut" style="display:block">신청하면 자동으로 팔로우하고, 완성되면 알려드려요</span></span>${ic('chev',18)}</button>`) : ''}
-    ${b.pro.length ? `<div class="two"><div class="box side"><h3 class="pro">찬성 측</h3><ul>${b.pro.map(s => '<li>' + esc(s) + '</li>').join('')}</ul></div>
-      <div class="box side"><h3 class="con">반대 측</h3><ul>${b.con.map(s => '<li>' + esc(s) + '</li>').join('')}</ul></div></div>` : ''}
+    ${b.pro.length ? `<div class="two"><div class="box side"><h3 class="pro">${esc(b.proLabel || '찬성 측')}</h3><ul>${b.pro.map(s => '<li>' + esc(s) + '</li>').join('')}</ul></div>
+      <div class="box side"><h3 class="con">${esc(b.conLabel || '반대 측')}</h3><ul>${b.con.map(s => '<li>' + esc(s) + '</li>').join('')}</ul></div></div>${b.sideNote ? `<p class="mut sm" style="margin:-8px 0 0">${esc(b.sideNote)}</p>` : ''}` : ''}
     <section><h2 style="margin-bottom:10px">진행 단계</h2><div class="tl">${tl}</div></section>
     ${b.video ? `<button class="watch" data-go="shorts" data-reel="${b.id}"><span style="width:36px;height:36px;border-radius:10px;background:#2E3138;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       <span style="flex:1"><b style="display:block;font-size:14px">이 법안 1분 쇼츠로 보기</b><span style="font-size:12px;color:#B8BBC2">44초 · 자막</span></span>${ic('chev',18)}</button>` : ''}
