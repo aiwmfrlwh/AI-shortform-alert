@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_T2T5S1Q2R1P0Q1M6M4K4L3K4I4I1Q8",
+          "BILL_NO": "2215861",
+          "BILL_NAME": "약사법 일부개정법률안",
+          "COMMITTEE": "보건복지위원회",
+          "PROPOSE_DT": "2026-01-06",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2T5S1Q2R1P0Q1M6M4K4L3K4I4I1Q8&ageFrom=22&ageTo=22",
+          "PROPOSER": "한지아의원 등 11인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_T2T5S1Q2R1P0Q1M6M4K4L3K4I4I1Q8",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "Q918403D",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": "2026-03-10",
+          "COMMITTEE_DT": "2026-01-07",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700341",
+          "PUBL_MONA_CD": "MR210505,6RD62559,A0P4646G,QQP4727N,NX534083,HS39431V,8L52480G,QQ429063,L7J93733,B7789327",
+          "RST_PROPOSER": "한지아",
+          "PUBL_PROPOSER": "서일준,박정하,최형두,배준영,박성훈,고동진,이상휘,서명옥,서범수,인요한"
+        }
+      ]
+    }
+  ]
+}

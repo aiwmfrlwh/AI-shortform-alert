@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_U2U5T0T7S1S7R1R3Z4X6Y0W9X0V4W8",
+          "BILL_NO": "2212333",
+          "BILL_NAME": "고령자돌봄주택 특별법안",
+          "COMMITTEE": "국토교통위원회",
+          "PROPOSE_DT": "2025-08-25",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U5T0T7S1S7R1R3Z4X6Y0W9X0V4W8&ageFrom=22&ageTo=22",
+          "PROPOSER": "이헌승의원ㆍ송기헌의원 등 24인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_U2U5T0T7S1S7R1R3Z4X6Y0W9X0V4W8",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "EVH1507C,SQ36001H",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": "2025-11-18",
+          "COMMITTEE_DT": "2025-08-26",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700407",
+          "PUBL_MONA_CD": "5K93695T,JNL7001A,WXJ8352N,1Y73132H,P7U7800Z,N4R2421C,LH97552Q,CC78321E,YOG1280B,HSS7466Y,8BF5855P,T465023H,DMP1439I,JSA8739I,LYY5513O,MSY7784L,9D939735,MQK9493H,8O34202I,AFH96856,1JI2689F,LJK4960Z",
+          "RST_PROPOSER": "이헌승,송기헌",
+          "PUBL_PROPOSER": "김승수,김선교,이성권,김상훈,서지영,박덕흠,김도읍,최혁진,안철수,백혜련,박지원,주철현,김재원,손명수,권영진,윤상현,김성원,윤종군,김영환,신영대,박용갑,정점식"
+        }
+      ]
+    }
+  ]
+}
