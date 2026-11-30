@@ -530,10 +530,6 @@ function mailRequest(b){
     body: JSON.stringify({
       _subject: '[법안톡] 쇼츠 신청: ' + (b.short || b.title),
       _template: 'box', _captcha: 'false',
-      '법안': b.title, '의안번호': no,
-      '신청 시각': new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' (한국 시간)',
-      '앱 화면': location.origin + location.pathname + '#bill-' + b.id,
-      '제작 방법': 'Claude Code에 아래 프롬프트를 그대로 붙여 넣으세요.',
       '프롬프트': shortsPrompt(b, no)
     })
   }).catch(e => console.warn('쇼츠 신청 메일 전송 실패', e));
