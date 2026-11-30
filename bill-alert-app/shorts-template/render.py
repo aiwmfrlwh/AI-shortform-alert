@@ -580,7 +580,7 @@ def build_scenes(data):
         cn = fit_text_el('next.cta_note', [nx['cta_note']], 34, 28, 'm', MUTED)
         s.add(cn, L, fl.place(cn, 1060), btn_t + 0.5)
     outlets = list(dict.fromkeys(src['outlet'].strip() for src in data['sources']))
-    suffix = f' ({source_period(data)} 보도 종합)'
+    suffix = f" ({source_period(data)} {'법안 원문' if outlets == ['국회 의안정보시스템'] else '보도 종합'})"
     src_lines, size = None, 28
     while size >= 22:
         src_lines = balanced_wrap('출처: ', outlets, suffix, F('r', size), CONTENT_W, sp['src'])
