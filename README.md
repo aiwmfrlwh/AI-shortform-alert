@@ -19,7 +19,7 @@
 
 사람이 손대지 않아도 아래 과정이 저절로 반복됩니다.
 
-1. **2시간마다** 컴퓨터가 국회 공식 자료(국회 Open API)를 확인합니다.
+1. **하루 한 번(아침 6시)** 컴퓨터가 국회 공식 자료(국회 Open API)를 확인합니다.
 2. 새 법안이 올라왔거나 지켜보던 법안의 단계가 바뀌었으면 그 내용을 저장합니다.
 3. 저장된 최신 자료가 웹사이트에 자동으로 반영됩니다.
 
@@ -52,7 +52,7 @@
 | `workspace/` | 팀 작업 문서. 새 쇼츠를 만들 때 어떤 자료를 모아야 하는지 정리 | **자료 조사 담당** |
 | `api-server/` | 국회 자료를 받아 오는 프로그램과 받아 온 결과 | 데이터 담당 |
 | `restructure/` | 폴더 정리 방법 제안. 아직 실제로는 쓰지 않습니다 | 구조 논의에 참여하는 분 |
-| `.github/` | 2시간마다 자동으로 돌아가는 설정 | 개발 담당 |
+| `.github/` | 하루 한 번 자동으로 돌아가는 설정 | 개발 담당 |
 
 ## 새 법안 쇼츠를 만들고 싶다면
 
@@ -112,5 +112,5 @@ cd bill-alert-app/shorts-template; python render.py data/pm-law.json
 Noto Sans CJK 글꼴과 ffmpeg가 필요합니다. 자세한 내용은 [쇼츠 템플릿 안내](bill-alert-app/shorts-template/README.md)를 보세요.
 
 **자동 실행 설정** (`.github/workflows/`)
-- `update-bills.yml`: 2시간마다 국회 자료를 확인하고, 바뀐 것이 있을 때만 저장합니다. 저장소 Secrets의 `ASSEMBLY_API_KEY`를 씁니다.
+- `update-bills.yml`: 하루 한 번(한국 시간 아침 6시) 국회 자료를 확인하고, 바뀐 것이 있을 때만 저장합니다. 저장소 Secrets의 `ASSEMBLY_API_KEY`를 씁니다.
 - `pages.yml`: 앱이나 자료가 바뀌면 웹사이트에 다시 올립니다.

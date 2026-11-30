@@ -1,4 +1,4 @@
-# 2시간마다 국회 API를 확인해서, 새 법안이 발의됐거나 추적 중인 법안(api-server/bills.txt)의
+# 하루 한 번(한국 시간 아침 6시) 국회 API를 확인해서, 새 법안이 발의됐거나 추적 중인 법안(api-server/bills.txt)의
 # 상태가 바뀌었을 때만 api-server/output 을 고쳐 저장소에 올린다. 바뀐 게 없으면 아무것도 올리지 않는다.
 # 한 번 확인에 쓰는 API 호출: 새 법안 확인 1회 + 진행 중인 법안당 1~2회 (끝난 법안은 0회)
 # Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있다.
@@ -6,7 +6,7 @@ name: Update bills
 
 on:
   schedule:
-    - cron: "0 */2 * * *"  # 2시간마다
+    - cron: "0 21 * * *"  # 하루 한 번, UTC 21시 = 한국 시간 아침 6시
   workflow_dispatch:
 
 permissions:

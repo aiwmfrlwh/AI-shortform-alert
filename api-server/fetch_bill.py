@@ -13,7 +13,7 @@
 
 인증키 횟수 절약: 끝난 법안은 조회하지 않고, 제안이유는 한 번만 받고, 소위 정보는 위원회 심사 중일 때만 받는다.
 바뀐 게 없으면 파일을 고치지 않는다.
-    raw_<의안번호>.json                 : API가 보내준 원본 응답 (확인용)
+    raw/raw_<의안번호>.json             : API가 보내준 원본 응답 (확인용)
 
 인증키: 같은 폴더의 .env 파일에 ASSEMBLY_API_KEY=키 를 적어 두면 자동으로 읽는다.
        키가 없으면 '샘플 모드'(최대 10건)로 호출된다. 법안 한두 건 조회에는 샘플 모드로도 충분하다.
@@ -31,6 +31,7 @@ KST = timezone(timedelta(hours=9))
 
 BASE = Path(__file__).parent
 OUT = BASE / "output"
+RAW = OUT / "raw"  # API 원본 응답 (확인용)은 따로 모아 둔다
 API_URL = "https://open.assembly.go.kr/portal/openapi/nzmimeepazxkubdpn"  # 국회의원 발의법률안
 SUMMARY_URL = "https://open.assembly.go.kr/portal/openapi/BPMBILLSUMMARY"  # 법률안 제안이유 및 주요내용
 SUBCMT_URL = "https://open.assembly.go.kr/portal/openapi/TVBPMCONFINFO"  # 소위 심사정보(법률안)
@@ -377,7 +378,8 @@ def update_members(key):
         return
     if not rows:
         return
-    (OUT / "raw_members_sample.json").write_text(json.dumps(rows[:2], ensure_ascii=False, indent=2), encoding="utf-8")
+    RAW.mkdir(parents=True, exist_ok=True)
+    (RAW / "raw_members_sample.json").write_text(json.dumps(rows[:2], ensure_ascii=False, indent=2), encoding="utf-8")
     members = {}
     for m in rows:
         code = m.get("MONA_CD")
@@ -438,7 +440,8 @@ def update_bill(no, prev, key, texts, mode):
     if same:
         print(f"[{no}] 변경 없음 ({rec['status']})")
         return prev  # 날짜 칸도 그대로 두어 파일이 바뀌지 않게 함
-    (OUT / f"raw_{no}.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+    RAW.mkdir(parents=True, exist_ok=True)
+    (RAW / f"raw_{no}.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[{no}] {rec['bill_name']} / {rec['status']} ({rec['status_date']}) / 원문: {rec['text_source']}")
     return rec
 

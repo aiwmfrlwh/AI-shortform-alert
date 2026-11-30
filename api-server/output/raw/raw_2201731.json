@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_R2P4M0N6L2J8I1Q0R0Q6O2N8V1W1U7",
+          "BILL_NO": "2201731",
+          "BILL_NAME": "사법경찰관리의 직무를 수행할 자와 그 직무범위에 관한 법률 일부개정법률안",
+          "COMMITTEE": "법제사법위원회",
+          "PROPOSE_DT": "2024-07-15",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2P4M0N6L2J8I1Q0R0Q6O2N8V1W1U7&ageFrom=22&ageTo=22",
+          "PROPOSER": "윤준병의원 등 10인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_R2P4M0N6L2J8I1Q0R0Q6O2N8V1W1U7",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "JC14718Q",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": "2024-09-23",
+          "COMMITTEE_DT": "2024-07-16",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700006",
+          "PUBL_MONA_CD": "N2P9317N,M4O5221T,W8W95421,GJ56729D,VRY5522V,TKJ4800F,VCP96419,CCU1009B,O6D8329R",
+          "RST_PROPOSER": "윤준병",
+          "PUBL_PROPOSER": "이성윤,박민규,이상식,복기왕,민형배,서영교,허종식,이해식,민홍철"
+        }
+      ]
+    }
+  ]
+}
