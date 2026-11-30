@@ -393,6 +393,24 @@ const DEF = {onboarded:false, interests:['의료·보건','주거·부동산','�
 let S = {...DEF};
 try { S = {...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다. */
+{
+  const toId = {};
+  BILLS.forEach(b => { if (b.bill_no) toId[b.bill_no] = b.id; });
+  let moved = false;
+  ['follow','saved','liked'].forEach(k => {
+    if (!Array.isArray(S[k])) return;
+    const out = [];
+    S[k].forEach(id => { const n = toId[id] || id; if (n !== id) moved = true; if (!out.includes(n)) out.push(n); });
+    S[k] = out;
+  });
+  if (Array.isArray(S.requests)) {
+    const out = [];
+    S.requests.forEach(r => { const n = toId[r.id] || r.id; if (n !== r.id) moved = true; if (!out.some(x => x.id === n)) out.push({...r, id:n}); });
+    S.requests = out;
+  }
+  if (moved) save();
+}
 const following = id => S.follow.includes(id);
 const unread = () => allNotis().filter(n => !S.read.includes(n.id) && !S.cleared.includes(n.id) && following(n.bill)).length;
 const badgeNum = () => { const n = unread(); return n > 9 ? '9+' : n; };
@@ -509,7 +527,7 @@ async function loadData(){
   const h = location.hash.slice(1);
   if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)) rerender();
 }
-const bill = id => BILLS.find(b => b.id === id) || DATA.list.find(b => b.id === id);
+const bill = id => BILLS.find(b => b.id === id || b.bill_no === id) || DATA.list.find(b => b.id === id);
 const requested = id => S.requests.some(r => r.id === id);
 /* 쇼츠 신청 알림 메일: 제작이 아직 자동화되지 않아, 신청이 오면 담당자에게 메일로 알리고 Claude Code에 붙여 넣을 프롬프트를 함께 보낸다.
    정적 사이트라 FormSubmit(formsubmit.co)을 거쳐 보낸다. 첫 메일은 FormSubmit 확인 메일의 링크를 한 번 눌러야 활성화된다. */
