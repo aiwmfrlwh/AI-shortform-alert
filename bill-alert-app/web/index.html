@@ -393,8 +393,9 @@ const DEF = {onboarded:false, interests:['의료·보건','주거·부동산','�
 let S = {...DEF};
 try { S = {...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
-/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다. */
-{
+/* 쇼츠가 생겨 홈 대표 법안이 된 의안은, 예전에 의안번호로 남긴 신청, 팔로우, 저장, 공감 기록을 대표 법안 id로 옮긴다.
+   배포 때 자동으로 실린 쇼츠(data/shorts.json)를 읽은 뒤에도 한 번 더 부른다. */
+function moveIds(){
   const toId = {};
   BILLS.forEach(b => { if (b.bill_no) toId[b.bill_no] = b.id; });
   let moved = false;
@@ -411,6 +412,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
   }
   if (moved) save();
 }
+moveIds();
 const following = id => S.follow.includes(id);
 const unread = () => allNotis().filter(n => !S.read.includes(n.id) && !S.cleared.includes(n.id) && following(n.bill)).length;
 const badgeNum = () => { const n = unread(); return n > 9 ? '9+' : n; };
@@ -509,7 +511,17 @@ function syncStatus(b, det){
 }
 async function loadData(){
   const get = async f => { try { const r = await fetch(f, {cache:'no-cache'}); return r.ok ? await r.json() : []; } catch(e) { return []; } };
-  const [nb, det, pop, mem] = await Promise.all([get('data/new_bills.json'), get('data/bills.json'), get('data/popular.json'), get('data/members.json')]);
+  const [nb, det, pop, mem, sh] = await Promise.all([get('data/new_bills.json'), get('data/bills.json'), get('data/popular.json'), get('data/members.json'), get('data/shorts.json')]);
+  /* 새로 만든 쇼츠: 배포 때 export_web.py가 쇼츠 자료로 만든 목록. 이미 홈 대표 법안에 있는 의안은 건너뛴다. */
+  const added = [];
+  (Array.isArray(sh) ? sh : []).forEach(x => {
+    if (!x || !x.id || !x.video || BILLS.some(b => b.id === x.id || (x.bill_no && b.bill_no === x.bill_no))) return;
+    const cats = catsOf(x.title + ' ' + x.short);
+    BILLS.push({hold:false, poster:'', proposer:'', proposeDate:'', ...x, cats: cats.length ? cats : ['기타'], when: mmdd(x.date)});
+    NOTIS.unshift({id:'auto-' + x.id, bill:x.id, date:mmdd(x.date), text:`${x.short} — 1분 쇼츠로 정리했어요.`});
+    added.push(x.id);
+  });
+  if (added.length) moveIds();
   const byId = {};
   (Array.isArray(det) ? det : []).forEach(d => byId[d.bill_id] = d);
   const seen = new Set(), list = [];
@@ -525,7 +537,8 @@ async function loadData(){
   BILLS.forEach(b => { if (b.bill_no && (byId[b.bill_no] || nbById[b.bill_no])) { b.asm = asmInfo(nbById[b.bill_no], byId[b.bill_no]); syncStatus(b, byId[b.bill_no]); } });
   DATA = {loaded:true, list, pop:popMap, members:(mem && mem.members) || {}};
   const h = location.hash.slice(1);
-  if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)) rerender();
+  if (!h || h === 'home' || h === 'search' || h === 'library' || h === 'alerts' || /^bill-\d/.test(h)
+      || (added.length && (h === 'shorts' || added.some(id => h === 'bill-' + id)))) rerender();
 }
 const bill = id => BILLS.find(b => b.id === id || b.bill_no === id) || DATA.list.find(b => b.id === id);
 const requested = id => S.requests.some(r => r.id === id);
@@ -838,7 +851,7 @@ function viewShorts(){
     const liked = S.liked.includes(b.id), saved = S.saved.includes(b.id);
     const media = b.video
       ? `<video src="${b.video}" poster="${b.poster}" playsinline muted loop preload="metadata" aria-label="${esc(b.short)} 쇼츠"></video>
-         <button class="tap" data-act="playpause" aria-label="재생 또는 일시정지"></button>
+         <button class="tap" data-act="playpause" aria-label="왼쪽은 이전 장면, 오른쪽은 다음 장면, 가운데는 재생 또는 일시정지"></button>
          <button class="mute" data-act="mute">소리 켜기</button>`
       : `<div class="soonbox">${ic('shorts',44)}<strong>${esc(b.short)}</strong><span>쇼츠를 만들고 있어요. 다음 단계로 넘어가면 자동으로 올라와요.</span></div>`;
     return `<section class="reel" id="reel-${b.id}" aria-label="${esc(b.short)}">${media}
@@ -1038,6 +1051,37 @@ function setupFeed(){
   document.querySelectorAll('.reel').forEach(r => io.observe(r));
 }
 
+/* ---- shorts 장면 이동 ----
+   장면 길이와 위쪽 진행 바 위치는 shorts-template/render.py의 SCENE_DUR, draw_chrome과 같아야 한다.
+   찬반 근거가 없는 법안은 pro, con 장면이 빠져 4장면(약 28초)이 된다. */
+const SCENES6 = [4.6, 7.2, 8.0, 7.6, 10.0, 6.4], SCENES4 = [4.6, 7.2, 10.0, 6.4];
+function sceneStarts(v){
+  const durs = v.duration && v.duration < 36 ? SCENES4 : SCENES6;
+  let t = 0; return durs.map(d => (t += d) - d);
+}
+function seekScene(v, i){
+  const st = sceneStarts(v);
+  if (i >= st.length) { const nx = v.closest('.reel').nextElementSibling; if (nx) nx.scrollIntoView({behavior:'smooth'}); return; }
+  v.currentTime = st[Math.max(0, i)] + 0.05;
+  v.play().catch(() => {});
+}
+function reelTap(v, e){
+  const r = v.getBoundingClientRect(), vw = v.videoWidth || 1080, vh = v.videoHeight || 1920;
+  const s = Math.min(r.width / vw, r.height / vh);
+  const x = (e.clientX - r.left - (r.width - vw * s) / 2) / s, y = (e.clientY - r.top - (r.height - vh * s) / 2) / s;
+  const st = sceneStarts(v), n = st.length;
+  /* 위쪽 진행 바(영상 기준 y 70) 근처를 누르면 그 장면으로 */
+  if (y >= 20 && y <= 140 && x >= 40 && x <= vw - 40) {
+    const seg = (vw - 120 + 12) / n;
+    return seekScene(v, Math.min(n - 1, Math.max(0, Math.floor((x - 60) / seg))));
+  }
+  const cur = st.filter(t => t <= v.currentTime + 0.1).length - 1;
+  const fx = (e.clientX - r.left) / r.width;
+  if (fx < 0.3) return seekScene(v, cur - 1);
+  if (fx > 0.7) return seekScene(v, cur + 1);
+  v.paused ? v.play().catch(() => {}) : v.pause();
+}
+
 /* ---- events ---- */
 view.addEventListener('input', e => {
   if (e.target.id === 'sq') { searchQuery = e.target.value; const box = document.getElementById('sres'); if (box) box.innerHTML = searchResults(); return; }
@@ -1098,7 +1142,7 @@ view.addEventListener('click', e => {
     else { el.querySelector('svg').setAttribute('fill', on ? 'none' : '#fff'); el.lastChild.textContent = on ? '저장' : '저장됨'; toast(on ? '저장을 취소했어요' : '보관함에 저장했어요'); }
     el.setAttribute('aria-pressed', !on); return;
   }
-  else if (d.act === 'playpause') { const v = el.parentNode.querySelector('video'); v.paused ? v.play().catch(() => {}) : v.pause(); return; }
+  else if (d.act === 'playpause') { reelTap(el.parentNode.querySelector('video'), e); return; }
   else if (d.act === 'mute') { const v = el.parentNode.querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); el.textContent = v.muted ? '소리 켜기' : '소리 끄기'; return; }
   else if (d.act === 'share') {
     const url = location.href;

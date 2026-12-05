@@ -25,8 +25,6 @@
 
 ### 커밋 작업자
 
-- 커밋 작업자는 이 컴퓨터에 로그인된 GitHub 계정으로 합니다.
-- `git config user.name`과 `git config user.email`에 설정된 값을 그대로 씁니다.
 - `Co-Authored-By: Claude` 같은 AI 공동 작업자 줄은 넣지 않습니다.
 - PR 설명에도 Claude Code로 만들었다는 문구를 넣지 않습니다.
 
