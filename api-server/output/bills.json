@@ -338,5 +338,55 @@
       "B7789327"
     ],
     "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_T2T5S1Q2R1P0Q1M6M4K4L3K4I4I1Q8"
+  },
+  {
+    "bill_id": "2223601",
+    "bill_name": "약사법 일부개정법률안",
+    "proposer": "전현희의원 등 10인",
+    "propose_date": "2026-12-04",
+    "committee": "",
+    "status": "발의(접수)",
+    "status_date": "2026-12-04",
+    "stage_no": 1,
+    "committee_referred_date": "",
+    "committee_present_date": "",
+    "subcommittee_name": "",
+    "subcommittee_referred_date": "",
+    "subcommittee_present_date": "",
+    "subcommittee_proc_date": "",
+    "subcommittee_result": "",
+    "proposal_reason": "의료인이나 약사 면허증을 대여받아 의료기관ㆍ약국을 불법으로 개설ㆍ운영하는 이른바 “사무장병원” 및 “면허대여약국” 운영 혐의로 적발되어 보험급여비용의 환수가 결정된 병원ㆍ약국은 2010년부터 2023년까지 모두 1,712개소이고 총 환수결정액은 약 3조 4,000억원에 이르나, 그 환수율은 6.79%에 불과하여 건강보험 재정에 손실을 초래하고 보건의료체계의 건전성을 저해하는 문제를 야기하고 있음.\n특히 면허대여약국은 일단 개설하고 나면 정상적인 약국과 구별이 어려울 뿐만 아니라 그 관리와 감독 또한 제한적이기 때문에 면허대여약국 개설을 원천적으로 봉쇄하는 것이 최선임.\n이에 약국을 개설하거나 약국개설자의 지위를 승계하려는 자에게 약사(藥事) 관련 법령의 준수, 약국 경영윤리, 환자안전 및 의약품 안전관리 등에 관한 교육을 사전에 이수하도록 하고, 약국 개설등록 또는 지위승계신고 시 교육 이수내역을 제출하도록 하려는 것임. 또한 약사회 및 한약사회가 교육을 실시하고 이수내역을 관리하도록 하며, 약사회ㆍ한약사회 분회가 개설등록 신청서 또는 지위승계신고서의 사본을 검토하여 개설자격에 관한 의견을 관할 지방자치단체장에게 제출할 수 있도록 함.\n아울러 교육을 이수하지 아니하였거나 서류를 제출하지 아니한 경우 또는 이수 여부를 확인할 수 있는 서류가 미비한 경우 상당한 기간을 정하여 보완을 요구하도록 하고, 그 기간 내에 보완하지 아니하면 개설등록을 받지 아니하거나 지위승계신고를 수리하지 아니하도록 함으로써 면허대여 약국의 개설을 사전에 차단하고 보건의료서비스의 질 향상 및 건강보험 재정의 건전성 확보에 기여하려는 것임(안 제20조제2항, 같은 조 제6항제5호, 제20조의3 신설 및 제21조의2제1항, 같은 조 제3항 후단).",
+    "main_content": "(원문에서 제안이유와 구분되어 있지 않음. proposal_reason 참고)",
+    "note": "",
+    "text_source": "API 자동(BPMBILLSUMMARY)",
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2E87AA0A0E84412838C5DA9996190&ageFrom=22&ageTo=22",
+    "source_url": "https://open.assembly.go.kr/portal/openapi/main.do",
+    "last_checked": "2026-12-05",
+    "api_status": "API 호출 성공 2026-12-05 (인증키 사용)",
+    "lead_proposer": "전현희",
+    "lead_mona": "25G2571T",
+    "co_proposers": [
+      "장종태",
+      "서영석",
+      "문진석",
+      "박상혁",
+      "강준현",
+      "홍기원",
+      "이강일",
+      "김용만",
+      "유동수"
+    ],
+    "co_mona": [
+      "CIZ8557P",
+      "XR24352K",
+      "4U29186R",
+      "HXT76735",
+      "5KV96424",
+      "5MD4184K",
+      "AEO5706C",
+      "NB64509Z",
+      "GX38539O"
+    ],
+    "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_A2E87AA0A0E84412838C5DA9996190"
   }
 ]
