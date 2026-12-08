@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "detected_date": "2026-12-08",
+    "bill_id": "2215861",
+    "bill_name": "약사법 일부개정법률안",
+    "before": "법안소위 상정 (2026-03-11)",
+    "after": "위원회 대안반영폐기 (2026-12-07)",
+    "stage_no": 5,
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2T5S1Q2R1P0Q1M6M4K4L3K4I4I1Q8&ageFrom=22&ageTo=22"
+  },
+  {
+    "detected_date": "2026-12-08",
+    "bill_id": "2223601",
+    "bill_name": "약사법 일부개정법률안",
+    "before": "발의(접수) (2026-12-04)",
+    "after": "위원회 회부 (2026-12-07)",
+    "stage_no": 2,
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2E87AA0A0E84412838C5DA9996190&ageFrom=22&ageTo=22"
+  }
+]
