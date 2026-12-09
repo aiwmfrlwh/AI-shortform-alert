@@ -1,5 +1,14 @@
 [
   {
+    "detected_date": "2026-12-09",
+    "bill_id": "2201731",
+    "bill_name": "사법경찰관리의 직무를 수행할 자와 그 직무범위에 관한 법률 일부개정법률안",
+    "before": "법안소위 상정 (2025-02-24)",
+    "after": "위원회 대안반영폐기 (2026-12-08)",
+    "stage_no": 5,
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2P4M0N6L2J8I1Q0R0Q6O2N8V1W1U7&ageFrom=22&ageTo=22"
+  },
+  {
     "detected_date": "2026-12-08",
     "bill_id": "2215861",
     "bill_name": "약사법 일부개정법률안",
