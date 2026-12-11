@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "source": "https://open.assembly.go.kr/portal/openapi/nwvrqwxyaytdsfvhu",
   "members": {
     "T2T8225E": {
@@ -1267,17 +1267,6 @@
       "committees": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 정무위원회",
       "homepage": "https://blog.naver.com/napark81"
     },
-    "8BF5855P": {
-      "name": "박지원",
-      "party": "더불어민주당",
-      "district": "전남광주통합특별시 해남군완도군진도군",
-      "elect_type": "지역구",
-      "terms": "5선",
-      "units": "제14대, 제18대, 제19대, 제20대, 제22대",
-      "committee": "법제사법위원회, 정보위원회",
-      "committees": "법제사법위원회, 정보위원회",
-      "homepage": "https://www.facebook.com/jwp615"
-    },
     "H7X3372O": {
       "name": "박지원",
       "party": "더불어민주당",
@@ -1288,6 +1277,17 @@
       "committee": "보건복지위원회, 예산결산특별위원회",
       "committees": "보건복지위원회, 예산결산특별위원회",
       "homepage": "https://blog.naver.com/PostList.naver?blogId=withjiwon87&amp;skinType=&amp;skinId=&amp;from=menu&amp;userSelectMenu=true"
+    },
+    "8BF5855P": {
+      "name": "박지원",
+      "party": "더불어민주당",
+      "district": "전남광주통합특별시 해남군완도군진도군",
+      "elect_type": "지역구",
+      "terms": "5선",
+      "units": "제14대, 제18대, 제19대, 제20대, 제22대",
+      "committee": "법제사법위원회, 정보위원회",
+      "committees": "법제사법위원회, 정보위원회",
+      "homepage": "https://www.facebook.com/jwp615"
     },
     "EMH4976E": {
       "name": "박지혜",
@@ -1340,8 +1340,8 @@
       "elect_type": "지역구",
       "terms": "4선",
       "units": "제19대, 제20대, 제21대, 제22대",
-      "committee": "행정안전위원회",
-      "committees": "행정안전위원회",
+      "committee": "국토교통위원회",
+      "committees": "국토교통위원회",
       "homepage": "http://blog.naver.com/bakhonggeun"
     },
     "ZW43496R": {
@@ -2605,8 +2605,8 @@
       "elect_type": "지역구",
       "terms": "재선",
       "units": "제21대, 제22대",
-      "committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 국토교통위원회",
-      "committees": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 국토교통위원회",
+      "committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 행정안전위원회",
+      "committees": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 행정안전위원회",
       "homepage": "https://blog.naver.com/braveplane91"
     },
     "FYG6302V": {
