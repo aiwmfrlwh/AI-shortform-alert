@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "https://open.assembly.go.kr/portal/openapi/nwvrqwxyaytdsfvhu",
   "members": {
     "T2T8225E": {
@@ -361,8 +361,8 @@
       "elect_type": "지역구",
       "terms": "4선",
       "units": "제15대, 제16대, 제21대, 제22대",
-      "committee": "기후에너지환경노동위원회",
-      "committees": "기후에너지환경노동위원회",
+      "committee": "국방위원회",
+      "committees": "국방위원회",
       "homepage": "https://blog.naver.com/newmskim2030"
     },
     "TCP9838Y": {
@@ -2451,8 +2451,8 @@
       "elect_type": "지역구",
       "terms": "4선",
       "units": "제19대, 제20대, 제21대, 제22대",
-      "committee": "국방위원회",
-      "committees": "국방위원회",
+      "committee": "기후에너지환경노동위원회",
+      "committees": "기후에너지환경노동위원회",
       "homepage": "http://blog.naver.com/leehackyoung"
     },
     "CCU1009B": {
