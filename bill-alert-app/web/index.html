@@ -759,7 +759,8 @@ function viewHome(){
   </div>`;
 }
 
-const PARTY_TONES = ['#2346D8', '#7088E8', '#B4C1F2', '#4B4F57', '#9AA0A8', '#D6D3CB'];
+const PARTY_COLORS = { '더불어민주당': '#152484', '국민의힘': '#E61E2B', '조국혁신당': '#0073CF', '개혁신당': '#FF7210', '진보당': '#D6001C', '기본소득당': '#00D2C3', '사회민주당': '#F58400' };
+const partyColor = p => PARTY_COLORS[p] || '#9AA0A8'; // 무소속과 목록에 없는 정당은 회색
 const baseLaw = n => (n || '').replace(/\s*(일부개정|전부개정)?법률안$/, '').replace(/\s+/g, '');
 function memberCard(name, mona, role){
   const m = DATA.members[mona];
@@ -778,8 +779,8 @@ function partyBar(names, monas){
   monas.forEach(c => { const m = DATA.members[c]; if (m && m.party) { counts[m.party] = (counts[m.party] || 0) + 1; known++; } });
   if (!known) return '';
   const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  return `<div class="pbar" role="img" aria-label="${rows.map(([p, n]) => p + ' ' + n + '명').join(', ')}">${rows.map(([p, n], i) => `<i style="flex:${n};background:${PARTY_TONES[Math.min(i, 5)]}"></i>`).join('')}</div>
-    <div class="plegend">${rows.map(([p, n], i) => `<span><i style="background:${PARTY_TONES[Math.min(i, 5)]}"></i>${esc(p)} ${n}명</span>`).join('')}</div>`;
+  return `<div class="pbar" role="img" aria-label="${rows.map(([p, n]) => p + ' ' + n + '명').join(', ')}">${rows.map(([p, n]) => `<i style="flex:${n};background:${partyColor(p)}"></i>`).join('')}</div>
+    <div class="plegend">${rows.map(([p, n]) => `<span><i style="background:${partyColor(p)}"></i>${esc(p)} ${n}명</span>`).join('')}</div>`;
 }
 function viewBillDeep(b){
   const a = b.asm;
