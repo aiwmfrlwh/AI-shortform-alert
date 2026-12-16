@@ -222,8 +222,7 @@ h2{margin:0;font-size:17px}
 .deep{display:flex;flex-direction:column;gap:10px}
 .deep h2{font-size:16px}
 .mcard{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.avatar{width:48px;height:48px;border-radius:24px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
-.role{font-size:11px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 7px;border-radius:8px}
+.avatar{width:48px;height:48px;border-radius:24px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
 .pbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:4px 0 8px}
 .pbar i{display:block}
 .plegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mut);margin-bottom:8px}
@@ -759,19 +758,18 @@ function viewHome(){
   </div>`;
 }
 
-const PARTY_COLORS = { '더불어민주당': '#152484', '국민의힘': '#E61E2B', '조국혁신당': '#0073CF', '개혁신당': '#FF7210', '진보당': '#D6001C', '기본소득당': '#00D2C3', '사회민주당': '#F58400' };
+const PARTY_COLORS = { '더불어민주당': '#152484', '국민의힘': '#E61E2B', '조국혁신당': '#0073CF', '개혁신당': '#FF7210', '진보당': '#7B2D8E', '기본소득당': '#00D2C3', '사회민주당': '#F58400' };
 const partyColor = p => PARTY_COLORS[p] || '#9AA0A8'; // 무소속과 목록에 없는 정당은 회색
 const baseLaw = n => (n || '').replace(/\s*(일부개정|전부개정)?법률안$/, '').replace(/\s+/g, '');
-function memberCard(name, mona, role){
+function memberCard(name, mona){
   const m = DATA.members[mona];
   const meta = m ? [m.party && `<b style="color:${partyColor(m.party)}">${esc(m.party)}</b>`, m.district && esc(m.district), m.terms && esc(m.terms)].filter(Boolean).join(' · ') : '';
   const others = DATA.list.filter(x => x.asm && (mona ? x.asm.leadMona === mona : x.asm.lead === name)).length;
   return `<div class="mcard"><span class="avatar" aria-hidden="true">${esc((name || '?').slice(0, 1))}</span>
-    <span style="flex:1;min-width:0"><span class="row" style="justify-content:flex-start;gap:6px"><b style="font-size:17px">${esc(name)}</b><span class="role">${role}</span></span>
+    <span style="flex:1;min-width:0"><span class="row" style="justify-content:flex-start;gap:6px"><b style="font-size:17px">${esc(name)}</b>${m && m.homepage ? `<a class="exlink" style="color:var(--ink)" href="${esc(m.homepage)}" target="_blank" rel="noopener">의원 홈페이지 ${ic('chev',14)}</a>` : ''}</span>
       ${meta ? `<span class="sm" style="display:block;margin-top:2px">${meta}</span>` : ''}
       ${m && (m.committees || m.committee) ? `<span class="mut" style="font-size:12px;display:block;margin-top:2px">소속 위원회: ${esc(m.committees || m.committee)}</span>` : ''}
-      <span class="mut" style="font-size:12px;display:block;margin-top:4px">앱에 있는 이 의원 대표발의 법안 ${others}건</span>
-      ${m && m.homepage ? `<a class="exlink" href="${esc(m.homepage)}" target="_blank" rel="noopener">의원 홈페이지 ${ic('chev',14)}</a>` : ''}</span></div>`;
+      <span class="mut" style="font-size:12px;display:block;margin-top:4px">앱에 있는 이 의원 대표발의 법안 ${others}건</span></span></div>`;
 }
 function partyBar(names, monas){
   const counts = {};
@@ -791,12 +789,12 @@ function viewBillDeep(b){
   const same = DATA.list.filter(x => x.id !== b.id && baseLaw(x.title) === baseLaw(b.title)).slice(0, 5);
   const hasMembers = Object.keys(DATA.members).length > 0;
   return `<section class="deep"><h2>발의한 의원</h2>
-      ${a.lead ? memberCard(a.lead, a.leadMona, '대표발의') : `<p class="mut sm" style="margin:0">${esc(a.proposer)}</p>`}
+      ${a.lead ? memberCard(a.lead, a.leadMona) : `<p class="mut sm" style="margin:0">${esc(a.proposer)}</p>`}
       ${a.co.length ? `<div class="box" style="margin-top:10px"><h3 style="color:var(--ink)">공동발의 ${a.co.length}명</h3>
         ${partyBar(a.co, a.coMona)}
         <div class="names">${a.co.map((n, i) => { const m = DATA.members[a.coMona[i]]; return `<span>${esc(n)}${m && m.party ? `<small>${esc(m.party)}</small>` : ''}</span>`; }).join('')}</div>
         ${!hasMembers ? '<p class="mut" style="font-size:12px;margin:8px 0 0">정당과 지역구 정보는 의원 명단을 받아오면 함께 보여요.</p>' : ''}
-        ${a.memberListUrl ? `<a class="exlink" href="${esc(a.memberListUrl)}" target="_blank" rel="noopener">국회 공동발의자 명단 원문 ${ic('chev',14)}</a>` : ''}</div>` : ''}
+        ${a.memberListUrl ? `<a class="exlink" style="color:var(--ink)" href="${esc(a.memberListUrl)}" target="_blank" rel="noopener">국회 공동발의자 명단 원문 ${ic('chev',14)}</a>` : ''}</div>` : ''}
     </section>
     <section class="deep"><h2>법안 기본 정보</h2><dl class="facts">
       <div><dt>의안번호</dt><dd>${esc(a.billNo)}</dd></div>
