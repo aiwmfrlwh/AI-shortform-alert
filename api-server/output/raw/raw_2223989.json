@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_4B3CB4C8F39D42189BBDD03CF69C66",
+          "BILL_NO": "2223989",
+          "BILL_NAME": "철도사업법 일부개정법률안",
+          "COMMITTEE": null,
+          "PROPOSE_DT": "2026-12-15",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4B3CB4C8F39D42189BBDD03CF69C66&ageFrom=22&ageTo=22",
+          "PROPOSER": "김도읍의원 등 10인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_4B3CB4C8F39D42189BBDD03CF69C66",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "LH97552Q",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": null,
+          "PROC_DT": null,
+          "COMMITTEE_ID": null,
+          "PUBL_MONA_CD": "EVH1507C,HE08888N,L5P27909,HSW1214Q,WXJ8352N,7469929V,IWK63872,KFM1081G,ANS8383S",
+          "RST_PROPOSER": "김도읍",
+          "PUBL_PROPOSER": "이헌승,김기웅,김은혜,이종배,이성권,구자근,조배숙,장동혁,김대식"
+        }
+      ]
+    }
+  ]
+}

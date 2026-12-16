@@ -388,5 +388,55 @@
       "GX38539O"
     ],
     "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_A2E87AA0A0E84412838C5DA9996190"
+  },
+  {
+    "bill_id": "2223989",
+    "bill_name": "철도사업법 일부개정법률안",
+    "proposer": "김도읍의원 등 10인",
+    "propose_date": "2026-12-15",
+    "committee": "",
+    "status": "발의(접수)",
+    "status_date": "2026-12-15",
+    "stage_no": 1,
+    "committee_referred_date": "",
+    "committee_present_date": "",
+    "subcommittee_name": "",
+    "subcommittee_referred_date": "",
+    "subcommittee_present_date": "",
+    "subcommittee_proc_date": "",
+    "subcommittee_result": "",
+    "proposal_reason": "현행법은 승차권 또는 이에 준하는 증서를 상습 또는 영업을 목적으로 구입한 가격을 초과한 금액으로 다른 사람에게 판매하거나 이를 알선하는 행위를 금지하고 있으나, 매크로 프로그램 등을 이용하여 승차권을 부정하게 구매하는 행위에 대한 직접적인 금지 및 처벌 규정은 마련되어 있지 않음.\n그러나 최근 매크로 프로그램을 이용하여 승차권을 부정하게 구매하는 행위가 빈번하게 발생하고 있음. 특히, 명절이나 연휴 등 철도 이용 수요가 집중되는 시기에 이와 같은 승차권 부정구매로 인해 일반 이용자의 승차권 구매 기회가 제한되고 철도 이용에 불편이 발생하고 있음.\n이에 승차권의 부정구매를 금지하고 부정구매 및 부정판매 행위에 대한 벌칙을 마련하는 한편, 철도사업자 및 통신판매중개업자 등에게 부정구매 및 부정판매 방지에 필요한 조치를 의무화하고, 국토교통부장관이 그 이행에 필요한 시정명령을 할 수 있도록 함으로써 공정한 승차권 거래질서를 확립하고 철도 이용자의 권익을 보호하려는 것임(안 제10조의2, 제47조의2, 제49조제2항제3호 및 제51조제1항제4호).",
+    "main_content": "(원문에서 제안이유와 구분되어 있지 않음. proposal_reason 참고)",
+    "note": "",
+    "text_source": "API 자동(BPMBILLSUMMARY)",
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4B3CB4C8F39D42189BBDD03CF69C66&ageFrom=22&ageTo=22",
+    "source_url": "https://open.assembly.go.kr/portal/openapi/main.do",
+    "last_checked": "2026-12-16",
+    "api_status": "API 호출 성공 2026-12-16 (인증키 사용)",
+    "lead_proposer": "김도읍",
+    "lead_mona": "LH97552Q",
+    "co_proposers": [
+      "이헌승",
+      "김기웅",
+      "김은혜",
+      "이종배",
+      "이성권",
+      "구자근",
+      "조배숙",
+      "장동혁",
+      "김대식"
+    ],
+    "co_mona": [
+      "EVH1507C",
+      "HE08888N",
+      "L5P27909",
+      "HSW1214Q",
+      "WXJ8352N",
+      "7469929V",
+      "IWK63872",
+      "KFM1081G",
+      "ANS8383S"
+    ],
+    "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_4B3CB4C8F39D42189BBDD03CF69C66"
   }
 ]
