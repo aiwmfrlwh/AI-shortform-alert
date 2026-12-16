@@ -481,7 +481,7 @@ function miniBill(r, d){
     status: det.status || '발의됨', when: mmdd(det.status_date || r.propose_date || det.propose_date),
     date: det.status_date || r.propose_date || det.propose_date || '',
     subs: [(r.proposer || det.proposer || '') + ' · ' + (r.propose_date || det.propose_date || ''), det.committee || '', det.status && cur === 2 ? det.status : '', '', '', ''],
-    summary: sentences(det.proposal_reason, 2), summaryLabel:'제안 이유 (원문 일부)',
+    summary: sentences(det.proposal_reason || r.proposal_reason, 2), summaryLabel:'제안 이유 (원문 일부)',
     pro:[], con:[], video:null,
     sources: r.original_url ? [['국회 의안정보시스템', r.original_url]] : [],
     asm: asmInfo(r, det)
@@ -496,7 +496,7 @@ function asmInfo(r, det){
     lead: pick('lead_proposer'), leadMona: pick('lead_mona'),
     co: (r.co_proposers || det.co_proposers || []), coMona: (r.co_mona || det.co_mona || []),
     memberListUrl: pick('member_list_url'), url: pick('original_url'),
-    status: det.status || '', reason: det.proposal_reason || '', content: det.main_content || '',
+    status: det.status || '', reason: pick('proposal_reason'), content: pick('main_content'),
     dates: [['발의', pick('propose_date')], ['위원회 회부', det.committee_referred_date], ['위원회 상정', det.committee_present_date],
       ['소위 회부', det.subcommittee_referred_date], ['소위 상정', det.subcommittee_present_date],
       ['소위 처리', det.subcommittee_proc_date ? det.subcommittee_proc_date + (det.subcommittee_result ? ' (' + det.subcommittee_result + ')' : '') : '']].filter(x => x[1])

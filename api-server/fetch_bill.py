@@ -474,7 +474,16 @@ def detect_new_bills(key):
         if r and "lead_proposer" not in b:
             b.update({"committee": r.get("COMMITTEE") or "", **proposer_fields(r)})
             filled += 1
-    if not fresh and not filled:
+    # 제안이유 원문: 새 법안과, 이번 응답에 있으나 아직 원문이 없는 기존 법안만 법안당 1회 조회
+    texted = 0
+    for b in fresh + [b for b in known if b["bill_id"] in by_no and not b.get("proposal_reason")]:
+        s = fetch_summary(b["bill_id"], key)
+        if s:
+            b.update(s)
+            texted += 1
+    if texted:
+        print(f"[새 법안 확인] 제안이유 원문 {texted}건을 받았습니다")
+    if not fresh and not filled and not texted:
         print("[새 법안 확인] 새로 발의된 법안 없음")
         return False
     if filled:
