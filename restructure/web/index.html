@@ -575,11 +575,11 @@ const partyColor = p => PARTY_COLORS[p] || '#9AA0A8'; // 무소속과 목록에 
 const baseLaw = n => (n || '').replace(/\s*(일부개정|전부개정)?법률안$/, '').replace(/\s+/g, '');
 function memberCard(name, mona, role){
   const m = DATA.members[mona];
-  const meta = m ? [m.party, m.district, m.terms].filter(Boolean).join(' · ') : '';
+  const meta = m ? [m.party && `<b style="color:${partyColor(m.party)}">${esc(m.party)}</b>`, m.district && esc(m.district), m.terms && esc(m.terms)].filter(Boolean).join(' · ') : '';
   const others = DATA.list.filter(x => x.asm && (mona ? x.asm.leadMona === mona : x.asm.lead === name)).length;
   return `<div class="mcard"><span class="avatar" aria-hidden="true">${esc((name || '?').slice(0, 1))}</span>
     <span style="flex:1;min-width:0"><span class="row" style="justify-content:flex-start;gap:6px"><b style="font-size:17px">${esc(name)}</b><span class="role">${role}</span></span>
-      ${meta ? `<span class="sm" style="display:block;margin-top:2px">${esc(meta)}</span>` : ''}
+      ${meta ? `<span class="sm" style="display:block;margin-top:2px">${meta}</span>` : ''}
       ${m && (m.committees || m.committee) ? `<span class="mut" style="font-size:12px;display:block;margin-top:2px">소속 위원회: ${esc(m.committees || m.committee)}</span>` : ''}
       <span class="mut" style="font-size:12px;display:block;margin-top:4px">앱에 있는 이 의원 대표발의 법안 ${others}건</span>
       ${m && m.homepage ? `<a class="exlink" href="${esc(m.homepage)}" target="_blank" rel="noopener">의원 홈페이지 ${ic('chev',14)}</a>` : ''}</span></div>`;
