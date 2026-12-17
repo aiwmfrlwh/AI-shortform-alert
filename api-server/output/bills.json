@@ -754,5 +754,55 @@
       "E2B3753X"
     ],
     "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_5CD093C7B0CF4E54AF959441C3E158"
+  },
+  {
+    "bill_id": "2223603",
+    "bill_name": "법관징계법 일부개정법률안",
+    "proposer": "정청래의원 등 10인",
+    "propose_date": "2026-12-07",
+    "committee": "법제사법위원회",
+    "status": "위원회 회부",
+    "status_date": "2026-12-08",
+    "stage_no": 2,
+    "committee_referred_date": "2026-12-08",
+    "committee_present_date": "",
+    "subcommittee_name": "",
+    "subcommittee_referred_date": "",
+    "subcommittee_present_date": "",
+    "subcommittee_proc_date": "",
+    "subcommittee_result": "",
+    "proposal_reason": "법관의 징계제도에 대하여는 그동안 비위를 저지른 판사들을 제대로 징계하지 않고 ‘제 식구 감싸기’를 한다는 국민적 비판이 계속되어 왔음.\n특히 중범죄 비위를 저지르더라도 해임되지 않는 경징계만 가능하도록 되어 있고, 국회의 탄핵소추를 통해서만 파면이 가능하다는 점에서 징계양정에 있어 일반 공무원 및 검사 등과 비교하여 형평성에 맞지 않다는 문제점이 지적되어 옴.\n이에 판사의 정치관여 등을 징계 사유에 추가하고, 판사도 징계로 해임할 수 있도록 하며, 윤리감찰관이 징계를 청구할 수 있도록 하고, 징계절차 중에는 의원면직을 허용하지 않도록 해 사법부에 대한 민주적 통제를 강화하고, 국민 눈높이에 부합하는 공직윤리 기준을 확립하고자 함(안 제2조제3호 신설, 제3조제1항, 제7조제1항제4호 신설, 제7조의4제1항 및 제2항 등).",
+    "main_content": "(원문에서 제안이유와 구분되어 있지 않음. proposal_reason 참고)",
+    "note": "",
+    "text_source": "API 자동(BPMBILLSUMMARY)",
+    "original_url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AAE75B8F800B46B58869F387C62F4B&ageFrom=22&ageTo=22",
+    "source_url": "https://open.assembly.go.kr/portal/openapi/main.do",
+    "last_checked": "2026-12-17",
+    "api_status": "API 호출 성공 2026-12-17 (인증키 사용)",
+    "lead_proposer": "정청래",
+    "lead_mona": "2385336L",
+    "co_proposers": [
+      "김영환",
+      "이성윤",
+      "문정복",
+      "차지호",
+      "권향엽",
+      "한민수",
+      "최민희",
+      "박지원",
+      "임오경"
+    ],
+    "co_mona": [
+      "8O34202I",
+      "N2P9317N",
+      "GOC54665",
+      "RC885085",
+      "EFU76868",
+      "8JG4358H",
+      "YS38221N",
+      "H7X3372O",
+      "4T026790"
+    ],
+    "member_list_url": "https://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_AAE75B8F800B46B58869F387C62F4B"
   }
 ]
