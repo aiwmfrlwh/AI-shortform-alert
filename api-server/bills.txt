@@ -8,3 +8,9 @@
 2215861 otc-law  # 약사법 일부개정법률안 (편의점 상비약, 한지아 의원안) - 웹앱 홈 otc
 2223601 pharmacy-law  # 약사법 일부개정법률안
 2223989 railway-business-law  # 철도사업법 일부개정법률안
+2223982 nursing-law  # 간호법 일부개정법률안
+2223429 water-cycle-law  # 물순환 촉진 및 지원에 관한 법률 일부개정법률안
+2223676 ai-transition-law  # 책임 있는 인공지능 전환 및 근로자 보호 등에 관한 법률안
+2223983 youth-employment-law  # 청년고용촉진 특별법 일부개정법률안
+2223967 maternal-health-law  # 모자보건법 일부개정법률안
+2223988 retirement-pay-law  # 근로자퇴직급여 보장법 일부개정법률안
