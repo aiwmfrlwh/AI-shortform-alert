@@ -14,3 +14,4 @@
 2223983 youth-employment-law  # 청년고용촉진 특별법 일부개정법률안
 2223967 maternal-health-law  # 모자보건법 일부개정법률안
 2223988 retirement-pay-law  # 근로자퇴직급여 보장법 일부개정법률안
+2223603 judge-discipline-law  # 법관징계법 일부개정법률안
