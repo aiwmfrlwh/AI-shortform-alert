@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_F2134B902287404382B06E00C3BA6C",
+          "BILL_NO": "2223676",
+          "BILL_NAME": "책임 있는 인공지능 전환 및 근로자 보호 등에 관한 법률안",
+          "COMMITTEE": "기후에너지환경노동위원회",
+          "PROPOSE_DT": "2026-12-08",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2134B902287404382B06E00C3BA6C&ageFrom=22&ageTo=22",
+          "PROPOSER": "김주영의원 등 10인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_F2134B902287404382B06E00C3BA6C",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "D6U6678O",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": "2026-12-09",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700585",
+          "PUBL_MONA_CD": "4U29186R,W3U3344O,4019850M,6WK3815W,5N65159P,UHB5553T,K5F2023J,XR24352K,XEF29171",
+          "RST_PROPOSER": "김주영",
+          "PUBL_PROPOSER": "문진석,이기헌,박정,김태선,김윤,정태호,이학영,서영석,안호영"
+        }
+      ]
+    }
+  ]
+}

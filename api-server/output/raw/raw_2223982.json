@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_C294B5A23A934A029C4A709110CDA7",
+          "BILL_NO": "2223982",
+          "BILL_NAME": "간호법 일부개정법률안",
+          "COMMITTEE": "보건복지위원회",
+          "PROPOSE_DT": "2026-12-15",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C294B5A23A934A029C4A709110CDA7&ageFrom=22&ageTo=22",
+          "PROPOSER": "남인순의원 등 12인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_C294B5A23A934A029C4A709110CDA7",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "04T3751T",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": "2026-12-16",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700341",
+          "PUBL_MONA_CD": "QUR40502,XR24352K,K5F2023J,5MD4184K,VCP96419,1JI2689F,5N65159P,6K79158C,6I88973D,XPP2564T,0R68099X",
+          "RST_PROPOSER": "남인순",
+          "PUBL_PROPOSER": "전진숙,서영석,이학영,홍기원,허종식,박용갑,김윤,이용우,부승찬,한정애,이수진"
+        }
+      ]
+    }
+  ]
+}

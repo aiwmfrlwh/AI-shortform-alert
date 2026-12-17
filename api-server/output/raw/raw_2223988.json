@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_5CD093C7B0CF4E54AF959441C3E158",
+          "BILL_NO": "2223988",
+          "BILL_NAME": "근로자퇴직급여 보장법 일부개정법률안",
+          "COMMITTEE": "기후에너지환경노동위원회",
+          "PROPOSE_DT": "2026-12-15",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5CD093C7B0CF4E54AF959441C3E158&ageFrom=22&ageTo=22",
+          "PROPOSER": "김주영의원 등 11인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_5CD093C7B0CF4E54AF959441C3E158",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "D6U6678O",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": "2026-12-16",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700585",
+          "PUBL_MONA_CD": "6WK3815W,K5F2023J,XPP2564T,4U29186R,W3U3344O,5N65159P,ZDR63255,4019850M,GOC54665,E2B3753X",
+          "RST_PROPOSER": "김주영",
+          "PUBL_PROPOSER": "김태선,이학영,한정애,문진석,이기헌,김윤,소병훈,박정,문정복,박해철"
+        }
+      ]
+    }
+  ]
+}

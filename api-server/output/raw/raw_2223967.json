@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_749F56887B254554B6DC6C1AB74BA2",
+          "BILL_NO": "2223967",
+          "BILL_NAME": "모자보건법 일부개정법률안",
+          "COMMITTEE": "보건복지위원회",
+          "PROPOSE_DT": "2026-12-15",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_749F56887B254554B6DC6C1AB74BA2&ageFrom=22&ageTo=22",
+          "PROPOSER": "서영석의원 등 13인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_749F56887B254554B6DC6C1AB74BA2",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "XR24352K",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": "2026-12-16",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700341",
+          "PUBL_MONA_CD": "JC14718Q,BCQ55105,MQK9493H,1WE5693J,XPP2564T,CCU1009B,7YC6702R,1JI2689F,QUR40502,04T3751T,ZDR63255,51A45980",
+          "RST_PROPOSER": "서영석",
+          "PUBL_PROPOSER": "윤준병,한준호,윤종군,김태년,한정애,이해식,이건태,박용갑,전진숙,남인순,소병훈,서미화"
+        }
+      ]
+    }
+  ]
+}

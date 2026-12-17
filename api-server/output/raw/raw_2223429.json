@@ -1,0 +1,47 @@
+{
+  "nzmimeepazxkubdpn": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "BILL_ID": "PRC_D9234A786C4E4B01B5433C81BA9074",
+          "BILL_NO": "2223429",
+          "BILL_NAME": "물순환 촉진 및 지원에 관한 법률 일부개정법률안",
+          "COMMITTEE": "기후에너지환경노동위원회",
+          "PROPOSE_DT": "2026-12-01",
+          "PROC_RESULT": null,
+          "AGE": "22",
+          "DETAIL_LINK": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D9234A786C4E4B01B5433C81BA9074&ageFrom=22&ageTo=22",
+          "PROPOSER": "엄태영의원 등 12인",
+          "MEMBER_LIST": "http://likms.assembly.go.kr/bill/coactorListPopup.do?billId=PRC_D9234A786C4E4B01B5433C81BA9074",
+          "LAW_PROC_DT": null,
+          "LAW_PROC_RESULT_CD": null,
+          "RST_MONA_CD": "8348421R",
+          "LAW_PRESENT_DT": null,
+          "LAW_SUBMIT_DT": null,
+          "CMT_PROC_RESULT_CD": null,
+          "CMT_PROC_DT": null,
+          "CMT_PRESENT_DT": null,
+          "COMMITTEE_DT": "2026-12-02",
+          "PROC_DT": null,
+          "COMMITTEE_ID": "9700585",
+          "PUBL_MONA_CD": "OSV9142K,GP21946O,57B28032,1Y73132H,QQP4727N,9901388T,RMC1840P,7ZS19508,EVH1507C,EPI69383,JP222486",
+          "RST_PROPOSER": "엄태영",
+          "PUBL_PROPOSER": "이만희,박충권,김재섭,김상훈,배준영,강명구,신성범,김태규,이헌승,김용태,서천호"
+        }
+      ]
+    }
+  ]
+}
